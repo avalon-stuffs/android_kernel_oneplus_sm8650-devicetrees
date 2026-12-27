@@ -47,4 +47,28 @@
     pinctrl-0 = <&rf_cable0_active>;
   };
   //#endif /* OPLUS_FEATURE_RF_CABLE_DETECT */
+
+  skin_cpu {
+    compatible = "oplus,skin-cpu";
+    /* One CPU of each cluster, the limits below have a column for each */
+    cpus = <&CPU0 &CPU3 &CPU7>;
+    /* A row per step, 0 means no limit */
+    temperatures = <0 33000 35000 39000 43000>;
+    budgets-mw = <500 400 150 100 0>;
+    sustained-khz = <0 0 0>,
+                    <1843200 2361600 2150400>,
+                    <1478400 2073600 1900800>,
+                    <1478400 1920000 1766400>,
+                    <1344000 1920000 1766400>;
+    burst-khz = <0 0 0>,
+                <1900800 2572800 2668800>,
+                <1843200 2572800 2668800>,
+                <1843200 2361600 2150400>,
+                <1344000 1920000 1766400>;
+    performance-khz = <0 0 0>,
+                      <0 0 0>,
+                      <1708800 2361600 2304000>,
+                      <1593600 2188800 2150400>,
+                      <1344000 1920000 1766400>;
+  };
 };
